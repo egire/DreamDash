@@ -1,0 +1,41 @@
+{
+    "configurations": [
+        {
+            "name": "Dreamcast SH-4",
+            "includePath": [
+                "${workspaceFolder}/**",
+                "C:/DreamSDK/opt/toolchains/dc/kos/include",
+                "C:/DreamSDK/opt/toolchains/dc/kos/kernel/arch/dreamcast/include",
+                "C:/DreamSDK/opt/toolchains/dc/kos/addons/include",
+                "C:/DreamSDK/opt/toolchains/dc/kos-ports/include",
+                "C:/DreamSDK/opt/toolchains/dc/sh-elf/include",
+                "C:/DreamSDK/opt/toolchains/dc/sh-elf/lib/gcc/sh-elf/13.2.0/include",
+                "C:/dccode/libmpeg_build"
+            ],
+            "defines": [
+                "_arch_dreamcast",
+                "_arch_sub_pristine",
+                "__DREAMCAST__",
+                "__SH4__"
+            ],
+            "compilerPath": "C:/DreamSDK/opt/toolchains/dc/sh-elf/bin/sh-elf-gcc.exe",
+            "cStandard": "gnu11",
+            "cppStandard": "gnu++11",
+            "intelliSenseMode": "gcc-arm"
+        },
+        {
+            "name": "dc-tool (Win64)",
+            "includePath": [
+                "${workspaceFolder}/**",
+                "C:/DreamSDK/mingw64/include"
+            ],
+            "defines": [
+                "_WIN32"
+            ],
+            "compilerPath": "C:/DreamSDK/mingw64/bin/gcc.exe",
+            "cStandard": "gnu11",
+            "intelliSenseMode": "gcc-x64"
+        }
+    ],
+    "version": 4
+}

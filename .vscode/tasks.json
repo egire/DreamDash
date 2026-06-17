@@ -1,0 +1,60 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Build DreamDash (ELF)",
+            "type": "shell",
+            "command": "cd /c/dccode/DreamDash && make",
+            "options": {
+                "shell": {
+                    "executable": "C:\\DreamSDK\\usr\\bin\\bash.exe",
+                    "args": ["-l", "-c"]
+                }
+            },
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": ["$gcc"]
+        },
+        {
+            "label": "Build DreamDash (All - BIOS/CDI)",
+            "type": "shell",
+            "command": "cd /c/dccode/DreamDash && make all",
+            "options": {
+                "shell": {
+                    "executable": "C:\\DreamSDK\\usr\\bin\\bash.exe",
+                    "args": ["-l", "-c"]
+                }
+            },
+            "group": "build",
+            "problemMatcher": ["$gcc"]
+        },
+        {
+            "label": "Clean",
+            "type": "shell",
+            "command": "cd /c/dccode/DreamDash && make clean",
+            "options": {
+                "shell": {
+                    "executable": "C:\\DreamSDK\\usr\\bin\\bash.exe",
+                    "args": ["-l", "-c"]
+                }
+            },
+            "group": "build",
+            "problemMatcher": []
+        },
+        {
+            "label": "Run with dcload (Debug)",
+            "type": "shell",
+            "command": "cd /c/dccode/DreamDash && make run",
+            "options": {
+                "shell": {
+                    "executable": "C:\\DreamSDK\\usr\\bin\\bash.exe",
+                    "args": ["-l", "-c"]
+                }
+            },
+            "group": "build",
+            "problemMatcher": []
+        }
+    ]
+}
