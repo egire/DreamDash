@@ -6,6 +6,7 @@ DreamDash is a replacement BIOS for Dreamcast power users and developers. It req
 ## Functionality
 - Launch binaries directly from SD card or IDE drive
 - dcload-ip and dcload-serial binaries embedded directly into ROM
+- Auto launch into dcload-ip or dcload-serial for quicker debugging, settings save to VMU slot A1
 - Menu entries appear for DreamShell or RetroDream if found on SD or IDE device
 - Configurable to auto-boot into DreamShell or RetroDream if found on on SD or IDE device
 - Launch games or applications from GD-ROM drive
