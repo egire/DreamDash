@@ -9,6 +9,7 @@
 #include "input.h"
 #include "log.h"
 #include "menu.h"
+#include "settings.h"
 #include "utility.h"
 
 static int menu_id = MENU_MAIN;
@@ -21,6 +22,7 @@ static Rect pathRect;
 static Rect filerRect;
 static List menuList;
 static List fileList;
+static List settingsList;
 extern List logList;
 
 static void menu_main_add_item(const char *name, int menu_id) {
@@ -68,7 +70,42 @@ static void menu_init() {
 #ifdef DISC_SUPPORT
     menu_main_add_item("Play Disc", MENU_DISC);
 #endif
+    menu_main_add_item("Settings", MENU_SETTINGS);
     menu_main_add_item("View Logs", MENU_LOGS);
+}
+
+static void menu_build_settings_list() {
+
+    ListItem *item;
+
+    free_dir(&settingsList);
+
+    settingsList = (List) {
+        .head = TAILQ_HEAD_INITIALIZER(settingsList.head),
+        .size = 0,
+        .path = "SETTINGS"
+    };
+
+    item = (ListItem *) malloc(sizeof *item);
+    memset(item, 0, sizeof(ListItem));
+    item->type = SETTING_AUTOLAUNCH;
+    snprintf(item->name, MAX_PATH, "Auto Launch: %s", settings_autolaunch_name(settings.autolaunch));
+    TAILQ_INSERT_TAIL(&settingsList.head, item, entries);
+    settingsList.size++;
+
+    item = (ListItem *) malloc(sizeof *item);
+    memset(item, 0, sizeof(ListItem));
+    item->type = SETTING_TIMER;
+    snprintf(item->name, MAX_PATH, "Auto Launch Timer: %s", settings_timer_name(settings.autolaunch_timer));
+    TAILQ_INSERT_TAIL(&settingsList.head, item, entries);
+    settingsList.size++;
+
+    item = (ListItem *) malloc(sizeof *item);
+    memset(item, 0, sizeof(ListItem));
+    item->type = SETTING_SAVE;
+    strcpy(item->name, "Save Settings");
+    TAILQ_INSERT_TAIL(&settingsList.head, item, entries);
+    settingsList.size++;
 }
 
 static void menu_get_dir(char *path) {
@@ -87,6 +124,8 @@ static List *menu_get_list() {
         list = &fileList;
     } else if (menu_id == MENU_LOGS) {
         list = &logList;
+    } else if (menu_id == MENU_SETTINGS) {
+        list = &settingsList;
     }
     return list;
 }
@@ -145,7 +184,7 @@ static void menu_draw() {
 
         if (list_index + i < list->size) {
 
-            if (menu_id == MENU_FILER && i == highlight_index) {
+            if ((menu_id == MENU_FILER || menu_id == MENU_SETTINGS) && i == highlight_index) {
                 draw_box_outline(filerRect.left, filerRect.top + ((float) (i * line_height)),
                                  filerRect.width, (float) line_height,
                                  102, COL_TRUE_BLUE, COL_WHITE, 2);
@@ -232,8 +271,30 @@ static int menu_input() {
                     launch_dcload_ip();
                 } else if (item->type == MENU_DCLOAD_SERIAL) {
                     launch_dcload_serial();
+                } else if (item->type == MENU_SETTINGS) {
+                    list_index = 0;
+                    highlight_index = 0;
+                    menu_id = MENU_SETTINGS;
+                    menu_build_settings_list();
                 }
             }
+        }
+    } else if (menu_id == MENU_SETTINGS) {
+        if (input & CONT_A) {
+            ListItem *item = get_item(list, list_index + highlight_index);
+            if (item != NULL && item->type == SETTING_AUTOLAUNCH) {
+                settings.autolaunch = (settings.autolaunch + 1) % AUTOLAUNCH_COUNT;
+                menu_build_settings_list();
+            } else if (item != NULL && item->type == SETTING_TIMER) {
+                settings.autolaunch_timer = (settings.autolaunch_timer + 1) % AUTOLAUNCH_TIMER_COUNT;
+                menu_build_settings_list();
+            } else if (item != NULL && item->type == SETTING_SAVE) {
+                settings_save();
+            }
+        } else if (input & CONT_B) {
+            list_index = 0;
+            highlight_index = 0;
+            menu_id = MENU_MAIN;
         }
     } else if (menu_id == MENU_LOGS) {
         if (input & CONT_B) {

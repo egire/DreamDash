@@ -11,7 +11,8 @@ enum Menu {
 #ifdef DISC_SUPPORT
     MENU_DISC,
 #endif
-    MENU_LOGS
+    MENU_LOGS,
+    MENU_SETTINGS
 };
 
 void menu_run();

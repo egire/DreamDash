@@ -5,6 +5,7 @@
 #include "input.h"
 #include "log.h"
 #include "menu.h"
+#include "settings.h"
 #include "utility.h"
 
 #include <dc/g1ata.h>
@@ -54,6 +55,8 @@ void ide_init(void) {
 int main(int argc, char **argv) {
     dash_log(DBG_INFO, "%s", kos_get_banner());
 
+    settings_load();
+
     uint32_t keys = get_input();
     if (keys & CONT_A && keys & CONT_B) {
         launch_dcload_serial();
@@ -78,6 +81,8 @@ int main(int argc, char **argv) {
 
     draw_init();
     back_init();
+
+    settings_autolaunch_check();
 
 #ifdef AUTOBOOT
     if (keys & CONT_START) {
